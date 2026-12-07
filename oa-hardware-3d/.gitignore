@@ -1,0 +1,50 @@
+# Segredos, variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*secret*
+*credential*
+cookies.txt
+auth.json
+token.json
+
+# Configurações locais de agentes de IA
+.agents/
+.agent/
+.claude/
+.gemini/
+.codex/
+.cursor/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+
+# Dependências e artefatos de build
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+
+# Ambientes Python / testes automatizados
+.venv/
+venv/
+__pycache__/
+playwright-report/
+test-results/
+
+# Logs, editores e sistema operacional
+logs/
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*

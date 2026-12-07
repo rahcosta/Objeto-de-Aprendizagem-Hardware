@@ -1,0 +1,98 @@
+# =====================================================================
+# 1. Segredos, Variáveis de Ambiente, Chaves e Credenciais Sensíveis
+# =====================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*secret*
+*secrets*
+*credential*
+*credentials*
+cookies.txt
+*.cookies
+auth.json
+token.json
+client_secret*.json
+
+# =====================================================================
+# 2. Configurações Locais de Agentes de IA, Prompts e Rascunhos Internos
+# =====================================================================
+.agents/
+.agent/
+_agents/
+_agent/
+.claude/
+.claude-plugin/
+.codex/
+.codex-plugin/
+.gemini/
+.cursor/
+.windsurf/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+GUIA_DIRECAO_OA_3D.md
+scratch/
+
+# =====================================================================
+# 3. Materiais Internos da Disciplina e Arquivos com Direitos Autorais
+#    (Remova a linha correspondente apenas se desejar versionar algum)
+# =====================================================================
+teoria/
+orientacoes.docx
+relatorio*.docx
+relatorio*.pdf
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# =====================================================================
+# 4. Dependências, Builds e Ambientes Virtuais (Node.js / Vite / Python)
+# =====================================================================
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+*.local
+.vite/
+**/.vite/
+
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+playwright-report/
+test-results/
+
+# =====================================================================
+# 5. Logs, Editores/IDEs e Arquivos Temporários do Sistema Operacional
+# =====================================================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

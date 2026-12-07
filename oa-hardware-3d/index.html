@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware 3D — Objeto de Aprendizagem Interativo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Crect x='8' y='8' width='16' height='16' rx='3' fill='%23233027' stroke='%23eab308' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23eab308'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <main class="viewport-wrap" aria-label="Cenário 3D interativo do computador">
+      <div id="canvas-container"></div>
+      <div id="labels-container" aria-hidden="true"></div>
+
+      <!-- Barra superior esquerda: título, navegação rápida acessível e acessibilidade -->
+      <header class="top-bar">
+        <div class="brand-card">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>Hardware 3D</h1>
+            <p class="subtitle">Arquitetura do Computador · Ensino Médio</p>
+          </div>
+        </div>
+
+        <div class="top-actions" role="toolbar" aria-label="Opções de visualização e acessibilidade">
+          <button type="button" id="btn-reset-cam" class="chip-btn" title="Voltar à visão inicial (Esc)">
+            Visão geral <kbd>Esc</kbd>
+          </button>
+          <button type="button" id="btn-parts-menu" class="chip-btn" aria-expanded="false" aria-controls="parts-drawer">
+            8 componentes
+          </button>
+          <button type="button" id="btn-font-scale" class="chip-btn" aria-pressed="false" title="Aumentar tamanho do texto">
+            A+
+          </button>
+          <button type="button" id="btn-help" class="chip-btn" aria-expanded="false" aria-controls="help-modal" title="Como usar e atalhos">
+            Ajuda
+          </button>
+        </div>
+      </header>
+
+      <!-- Menu rápido acessível de componentes (para teclado / projeção em sala) -->
+      <nav id="parts-drawer" class="parts-drawer" aria-label="Lista de componentes de hardware" hidden>
+        <p class="parts-drawer-title">Ordem didática de montagem</p>
+        <ul id="parts-list" class="parts-list"></ul>
+      </nav>
+
+      <!-- Banner educativo de estado ativo (Airflow / Monitor / Vista Explodida) -->
+      <div id="scene-toast" class="scene-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Barra inferior central: controles principais do Objeto de Aprendizagem -->
+      <div class="bottom-dock" role="toolbar" aria-label="Controles de simulação do computador">
+        <button type="button" id="btn-airflow" class="dock-btn" aria-pressed="false">
+          <span class="dock-indicator" aria-hidden="true"></span>
+          Fluxo de ar <kbd>A</kbd>
+        </button>
+        <button type="button" id="btn-power" class="dock-btn dock-btn-power is-active" aria-pressed="true">
+          <span class="dock-indicator" aria-hidden="true"></span>
+          <span id="power-label">PC ligado</span> <kbd>P</kbd>
+        </button>
+        <button type="button" id="btn-labels" class="dock-btn is-active" aria-pressed="true">
+          <span class="dock-indicator" aria-hidden="true"></span>
+          Etiquetas <kbd>L</kbd>
+        </button>
+      </div>
+    </main>
+
+    <!-- Painel lateral pedagógico (abre ao selecionar um componente) -->
+    <aside id="info-panel" class="info-panel" aria-label="Explicação do componente selecionado" aria-hidden="true">
+      <div class="panel-header">
+        <div>
+          <span id="panel-category" class="panel-category">Componente</span>
+          <h2 id="panel-title">Selecione uma peça</h2>
+        </div>
+        <button type="button" id="btn-close-panel" class="icon-btn" aria-label="Fechar explicação">✕</button>
+      </div>
+
+      <div id="panel-body" class="panel-body">
+        <section class="panel-section">
+          <h3>O que é</h3>
+          <p id="panel-what"></p>
+        </section>
+
+        <section class="panel-section">
+          <h3>Para que serve</h3>
+          <p id="panel-purpose"></p>
+          <div class="analogy-box">
+            <strong>Analogia:</strong>
+            <span id="panel-analogy"></span>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h3>Na prática (montagem e cuidados)</h3>
+          <ul id="panel-tips" class="tips-list"></ul>
+        </section>
+
+        <div id="panel-interactive-actions" class="interactive-actions"></div>
+
+        <section class="panel-section quiz-section" aria-label="Verificação rápida">
+          <h3>Teste seu entendimento</h3>
+          <p id="quiz-question" class="quiz-question"></p>
+          <div id="quiz-options" class="quiz-options"></div>
+          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite" hidden></p>
+        </section>
+      </div>
+
+      <footer class="panel-footer">
+        <button type="button" id="btn-prev-part" class="nav-btn">← Anterior</button>
+        <span id="part-counter" class="part-counter">1 / 8</span>
+        <button type="button" id="btn-next-part" class="nav-btn">Próximo →</button>
+      </footer>
+    </aside>
+
+    <!-- Modal simples de ajuda e atalhos -->
+    <div id="help-modal" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+      <div class="help-card">
+        <div class="help-header">
+          <h2 id="help-title">Como explorar este Objeto de Aprendizagem</h2>
+          <button type="button" id="btn-close-help" class="icon-btn" aria-label="Fechar ajuda">✕</button>
+        </div>
+        <div class="help-content">
+          <p>Este ambiente 3D mostra os <strong>8 componentes essenciais</strong> de um computador pessoal em funcionamento.</p>
+          <ul>
+            <li><strong>Girar câmera:</strong> clique e arraste com o botão esquerdo.</li>
+            <li><strong>Mover cena:</strong> clique e arraste com o botão direito (ou dois dedos).</li>
+            <li><strong>Zoom:</strong> role a roda do mouse ou faça gesto de pinça.</li>
+            <li><strong>Explorar peça:</strong> clique diretamente em qualquer peça no 3D ou em sua etiqueta branca.</li>
+            <li><strong>Atalhos de teclado:</strong> <code>1</code> a <code>8</code> escolhem componentes, <code>A</code> mostra Fluxo de Ar, <code>P</code> liga/desliga o PC, <code>L</code> oculta/exibe etiquetas e <code>Esc</code> reseta a câmera.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Região oculta para leitores de tela -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
