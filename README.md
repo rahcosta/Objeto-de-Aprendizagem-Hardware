@@ -4,7 +4,7 @@
 
 Recurso educacional digital interativo em **3D (Three.js)** desenvolvido para apoiar aulas de **Arquitetura e Montagem de Computadores no Ensino Médio**. O estudante ou professor pode girar o computador em 360°, clicar diretamente sobre os componentes internos ou em suas etiquetas e explorar o que é cada peça, para que serve, boas práticas de montagem e verificações rápidas de aprendizagem.
 
-O projeto foi elaborado conforme a fundamentação teórica e metodológica do livro [Objetos de Aprendizagem: Volume 2 — Metodologia de Desenvolvimento](./teoria/objetos-de-aprendizagem-v2.pdf) (BRAGA, 2015), presente na pasta [`teoria/`](./teoria/), aplicando na prática o ciclo de vida e os atributos de qualidade e reúso da **Metodologia INTERA** (*Inteligência em Tecnologias Educacionais e Recursos Acessíveis*).
+O projeto foi elaborado conforme a fundamentação teórica e metodológica do livro [Objetos de Aprendizagem: Volume 2 — Metodologia de Desenvolvimento](./teoria/objetos-de-aprendizagem-v2.pdf) (BRAGA, 2015), aplicando na prática o ciclo de vida e os atributos de qualidade e reúso da **Metodologia INTERA** (*Inteligência em Tecnologias Educacionais e Recursos Acessíveis*).
 
 ---
 
